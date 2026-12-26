@@ -1,54 +1,52 @@
 # Grocery Run
 
-A local-first grocery tracker for resupply trips. It remembers what you buy, where items sit in each store, how much you usually need, and whether prices went up or down—all in your browser, with no app account or server database.
+Local-first grocery tracker for resupply trips: pantry stock, aisle-sorted Run lists, price reports, and file backup. Data stays on the device (SQLite on mobile, IndexedDB in the legacy web app).
 
-## What it does
+## React Native (Expo) — primary app
 
-- **Optional first-run setup** — Scan a receipt with on-device OCR or skip and add items manually later.
-- **Review before save** — Confirm or edit every line extracted from a receipt.
-- **Pantry** — Search items, track quantity on hand, reorder levels, and last price.
-- **Run** — Choose a store and walk an aisle-sorted shopping list; check off items and record what you paid.
-- **Reports** — Fast-moving items, most expensive buys, and recent price increases and decreases (words and icons, not color alone).
-- **Settings** — Store aisle maps, currency (defaults to **PHP**), backup and restore, and scan another receipt.
-- **Backup** — Export or restore a JSON backup file anytime; connect **Google Drive** or **OneDrive** when OAuth credentials are configured in the environment (otherwise the UI labels providers as not configured and file backup still works).
-
-Data stays in **IndexedDB** in this browser. Clearing site data removes your grocery history unless you have a backup.
-
-## Requirements
-
-- Node.js 20+
-- npm
-
-Optional (for cloud backup in dev or production):
-
-- `NEXT_PUBLIC_GOOGLE_DRIVE_CLIENT_ID` — Google Drive OAuth
-- `NEXT_PUBLIC_ONEDRIVE_CLIENT_ID` — OneDrive / MSAL
-
-## Run locally
+The **Expo** project lives in [`mobile/`](mobile/).
 
 ```bash
+cd mobile
+npm install
+npx expo start
+```
+
+### Simulator / device builds
+
+From `mobile/`:
+
+| Command | What it does |
+|--------|----------------|
+| `npx expo start` | Dev client / Expo Go (scan QR or press `i` / `a`) |
+| `npm run ios` | **`expo run:ios`** — build and run on iOS Simulator (macOS + Xcode required) |
+| `npm run android` | **`expo run:android`** — build and run on Android emulator or device |
+| `npm run prebuild` | Generate `ios/` and `android/` native projects |
+
+First native run may take several minutes while Gradle or Xcode compiles.
+
+### Mobile features
+
+- Skippable first-run setup
+- **Run**, **Pantry**, **Reports**, **Settings** tabs
+- Store aisle maps, reorder suggestions, aisle-grouped run list
+- PHP default currency (settings copy; full currency picker coming)
+- Export / restore JSON backup via share sheet and document picker
+- Google Drive / OneDrive: labeled **not configured** until public OAuth client IDs are added at build time
+- Poppins + grocery green/cream theme
+
+Receipt camera OCR is stubbed on native; use manual pantry entry or restore a backup from the web app.
+
+## Legacy web app (`web/`)
+
+The original **Next.js** app is preserved under [`web/`](web/) for browser hosting and full receipt OCR (Tesseract.js).
+
+```bash
+cd web
 npm install
 npm run dev
 ```
 
-Open [http://127.0.0.1:3847](http://127.0.0.1:3847). The dev server listens on **127.0.0.1:3847**.
+Open http://127.0.0.1:3847
 
-## Scripts
-
-| Command         | Description                |
-| --------------- | -------------------------- |
-| `npm run dev`   | Start the dev server       |
-| `npm run build` | Production build           |
-| `npm start`     | Serve the production build |
-| `npm run lint`  | Run ESLint                 |
-
-## Stack
-
-- [Next.js](https://nextjs.org/) (App Router)
-- TypeScript, [Dexie](https://dexie.org/) (IndexedDB)
-- [Tailwind CSS](https://tailwindcss.com/) and [shadcn/ui](https://ui.shadcn.com/)
-- [Tesseract.js](https://tesseract.projectnaptha.com/) for on-device receipt OCR
-
-## Design notes
-
-UI follows purpose-first screens, skippable onboarding, grouped lists, a compact tab bar, and accessible price-change labeling. See the project docs for full UX notes.
+Backup files are compatible between web and mobile.
