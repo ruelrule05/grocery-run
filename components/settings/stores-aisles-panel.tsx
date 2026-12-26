@@ -76,10 +76,10 @@ export function StoresAislesPanel() {
     }));
   }
 
-  async function handleAisleLabel(aisle: Aisle, label: string) {
+  async function handleAisleLabel(aisleId: string, label: string) {
     const trimmed = label.trim();
-    if (!trimmed || trimmed === aisle.label) return;
-    await updateAisle(aisle.id, { label: trimmed });
+    if (!trimmed) return;
+    await updateAisle(aisleId, { label: trimmed });
     await refresh();
   }
 
@@ -156,7 +156,9 @@ export function StoresAislesPanel() {
                                 ),
                               }))
                             }
-                            onBlur={(e) => void handleAisleLabel(aisle, e.target.value)}
+                            onBlur={(e) =>
+                              void handleAisleLabel(aisle.id, e.target.value)
+                            }
                             className="min-h-11 flex-1"
                             aria-label={`Aisle ${index + 1} label`}
                           />

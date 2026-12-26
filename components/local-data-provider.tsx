@@ -22,17 +22,14 @@ export function useLocalData(): LocalDataState {
 }
 
 export function LocalDataProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<LocalDataState>(() =>
-    isBrowserDbAvailable()
-      ? { status: "loading" }
-      : {
-          status: "unavailable",
-          message: "Local storage is not available in this browser.",
-        },
-  );
+  const [state, setState] = useState<LocalDataState>({ status: "loading" });
 
   useEffect(() => {
-    if (state.status !== "loading") {
+    if (!isBrowserDbAvailable()) {
+      setState({
+        status: "unavailable",
+        message: "Local storage is not available in this browser.",
+      });
       return;
     }
 
@@ -56,7 +53,7 @@ export function LocalDataProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [state.status]);
+  }, []);
 
   return (
     <LocalDataContext.Provider value={state}>{children}</LocalDataContext.Provider>

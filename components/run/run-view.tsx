@@ -130,6 +130,7 @@ export function RunView({ currency }: { currency: string }) {
           Store for this trip
         </label>
         <Select
+          items={stores.map((store) => ({ value: store.id, label: store.name }))}
           value={storeId ?? undefined}
           onValueChange={(value) => {
             if (value) setStoreId(value);

@@ -271,6 +271,7 @@ function StoreAislePlacement({
       <p className="text-sm font-medium">Aisle for Run</p>
       <Field id="placement-store" label="Store">
         <Select
+          items={stores.map((store) => ({ value: store.id, label: store.name }))}
           value={placementStoreId ?? undefined}
           onValueChange={(value) => onStoreChange(value ?? null)}
         >
@@ -288,6 +289,7 @@ function StoreAislePlacement({
       </Field>
       <Field id="placement-aisle" label="Aisle">
         <Select
+          items={aisles.map((aisle) => ({ value: aisle.id, label: aisle.label }))}
           value={aisleId ?? undefined}
           onValueChange={(value) => onAisleChange(value ?? null)}
           disabled={aisles.length === 0}
