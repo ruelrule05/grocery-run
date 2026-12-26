@@ -3,6 +3,7 @@
 import { useLocalDb } from "@/hooks/use-local-db";
 import { DbStatusPanel } from "@/components/db-status-panel";
 import { PlaceholderPanel } from "@/components/placeholder-panel";
+import { BackupSection } from "@/components/settings/backup-section";
 import { StoresAislesPanel } from "@/components/settings/stores-aisles-panel";
 
 export function SettingsPageClient() {
@@ -15,16 +16,13 @@ export function SettingsPageClient() {
       ) : (
         <>
           <StoresAislesPanel />
-          <PlaceholderPanel title="Currency & data">
-            <p className="mb-2">
+          <PlaceholderPanel title="Currency">
+            <p>
               Currency defaults to Philippine peso (PHP) and can be changed anytime.
               Everything stays on this device in your browser.
             </p>
-            <p>
-              Backup to a file—or connect Google Drive or OneDrive when
-              available—will live here. Disconnected states will be labeled clearly.
-            </p>
           </PlaceholderPanel>
+          <BackupSection />
         </>
       )}
     </main>
