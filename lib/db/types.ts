@@ -84,6 +84,8 @@ export interface AppSettings {
   id: typeof SETTINGS_ROW_ID;
   currency: CurrencyCode;
   lastBackupAt: string | null;
+  /** Set when first-run setup is finished (scan, manual entry, or skip). */
+  onboardingCompletedAt: string | null;
 }
 
 export type NewStore = Omit<Store, "id" | "createdAt" | "updatedAt">;
@@ -112,5 +114,5 @@ export type ShoppingListEntryUpdate = Partial<
 >;
 
 export type SettingsUpdate = Partial<
-  Pick<AppSettings, "currency" | "lastBackupAt">
+  Pick<AppSettings, "currency" | "lastBackupAt" | "onboardingCompletedAt">
 >;

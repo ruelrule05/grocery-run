@@ -78,16 +78,23 @@ export async function openDb(): Promise<GroceryRunDatabase> {
   return db;
 }
 
+const defaultSettings = (): AppSettings => ({
+  id: SETTINGS_ROW_ID,
+  currency: DEFAULT_CURRENCY,
+  lastBackupAt: null,
+  onboardingCompletedAt: null,
+});
+
 export async function ensureDefaultSettings(db: GroceryRunDatabase): Promise<AppSettings> {
   const existing = await db.settings.get(SETTINGS_ROW_ID);
   if (existing) {
-    return existing;
+    return {
+      ...defaultSettings(),
+      ...existing,
+      onboardingCompletedAt: existing.onboardingCompletedAt ?? null,
+    };
   }
-  const defaults: AppSettings = {
-    id: SETTINGS_ROW_ID,
-    currency: DEFAULT_CURRENCY,
-    lastBackupAt: null,
-  };
+  const defaults = defaultSettings();
   await db.settings.put(defaults);
   return defaults;
 }

@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { HomeEntry } from "@/components/home-entry";
 
 export default function Home() {
-  redirect("/run");
+  return <HomeEntry />;
 }
