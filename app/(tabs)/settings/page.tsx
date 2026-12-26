@@ -1,5 +1,6 @@
 import { ScreenHeader } from "@/components/screen-header";
 import { PlaceholderPanel } from "@/components/placeholder-panel";
+import { BackupSection } from "@/components/settings/backup-section";
 
 export default function SettingsPage() {
   return (
@@ -15,16 +16,13 @@ export default function SettingsPage() {
             way you actually walk the floor.
           </p>
         </PlaceholderPanel>
-        <PlaceholderPanel title="Currency & data">
-          <p className="mb-2">
+        <PlaceholderPanel title="Currency">
+          <p>
             Currency defaults to Philippine peso (PHP) and can be changed anytime.
             Everything stays on this device in your browser.
           </p>
-          <p>
-            Backup to a file—or connect Google Drive or OneDrive when
-            available—will live here. Disconnected states will be labeled clearly.
-          </p>
         </PlaceholderPanel>
+        <BackupSection />
       </main>
     </>
   );
