@@ -42,7 +42,7 @@ export function BottomTabBar() {
 
   return (
     <nav
-      className="border-t border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80"
+      className="border-t border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85 shadow-[0_-4px_24px_oklch(0.48_0.14_145/8%)]"
       aria-label="Main"
     >
       <ul className="mx-auto flex max-w-lg items-stretch justify-around px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1">
