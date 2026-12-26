@@ -50,6 +50,7 @@ export * as receipts from "./repositories/receipts";
 export * as settings from "./repositories/settings";
 export * as shoppingList from "./repositories/shopping-list";
 export * as stores from "./repositories/stores";
+export * as reports from "./repositories/reports";
 
 /** Opens the database and ensures default settings exist. */
 export async function initLocalData(): Promise<void> {
