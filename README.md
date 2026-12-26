@@ -50,3 +50,16 @@ npm run dev
 Open http://127.0.0.1:3847
 
 Backup files are compatible between web and mobile.
+
+## GitHub (`ruelrule05`) and `~/Projects/grocery-run`
+
+This environment cannot create a GitHub repo in your account without **`gh auth login` on your Mac**. After you pull this repo:
+
+```bash
+chmod +x scripts/setup-github-and-clone.sh
+./scripts/setup-github-and-clone.sh
+```
+
+That creates **`github.com/ruelrule05/grocery-run`**, pushes branches, and clones to **`~/Projects/grocery-run`**.
+
+See the Project doc `docs/github-and-local-clone.md` in the Grocery Run library for manual steps.
